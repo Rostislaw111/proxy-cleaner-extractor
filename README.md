@@ -29,7 +29,7 @@
 
 ## 🚀 Installation
 
-No mandatory third-party packages are required (uses Python's standard library).  
+No mandatory third-party packages are required (uses Python's standard library).
 Optional dependency for **Drag-and-Drop** in GUI mode:
 
 ```bash
@@ -37,11 +37,70 @@ git clone [https://github.com/Rostislaw111/proxy-cleaner-extractor.git](https://
 cd proxy-cleaner-extractor
 
 # Optional: enable Drag-and-Drop support
-pip install tkinterdnd2```
+pip install tkinterdnd2
 
-(Note for Linux users: make sure python3-tk is installed via your package manager, e.g. sudo apt install python3-tk).
+# (Note for Linux users: make sure python3-tk is installed via your package manager, e.g. sudo apt install python3-tk).
+```
+---
 
-💻 Usage / Verwendung
-1. Graphical Interface (GUI)
+## 💻 Usage / Verwendung
 
-Run without arguments to launch the GUI (defaults to Dark theme):
+1. **Graphical Interface (GUI)**
+
+- Run without arguments to launch the **GUI** (defaults to Dark theme):
+
+```bash
+python3 proxy_cleaner.py
+```
+- Or specify initial language and theme:
+
+```bash
+python3 proxy_cleaner.py --gui --lang de --theme dark
+python3 proxy_cleaner.py --gui --lang en --theme light
+```
+2. **Command Line Interface (CLI)**
+
+- Process a directory recursively and split output by protocol:
+
+```bash
+python3 proxy_cleaner.py -i ./raw_logs -o ./cleaned_proxies --by-proto
+```
+
+- Normalize multiple files into `scheme://user:pass@host:port`:
+
+```bash
+python3 proxy_cleaner.py -i list1.txt list2.log -f scheme://user:pass@host:port
+```
+
+- Read directly from `stdin`:
+
+```bash
+cat dump.txt | python3 proxy_cleaner.py --stdin -o ./out
+```
+
+## ⚙️ CLI Options
+
+| Flag | Description |
+| ----- | ----- |
+| `--gui` | Force launch the graphical user interface |
+| `--lang {ru,de,en}` | Set GUI language (`ru`, `de`, `en`) |
+| `--theme {dark,light}` | Set GUI color theme (`dark`, `light`) |
+| `-i, --input PATH [...]` | One or more input files or directories |
+| `--stdin` | Read raw text from standard input |
+| `-o, --output DIR` | Output directory (default: ./cleaned_proxies) |
+| `-f, --format FORMAT` | Target format (original, scheme://user:pass@host:port, host:port:user:pass, host:port) |
+| `--no-recursive` | Do not scan subdirectories |
+| `--no-dedup` | Keep duplicate entries |
+| `--no-bogon` | Disable Bogon/private IP filtering |
+| `--by-proto` | Export separate .txt files per protocol |
+
+## 📄 License
+
+Distributed under the MIT License. See LICENSE for more information.
+
+Рекомендуемая структура репозитория на GitHub:
+* `proxy_cleaner.py` — основной исполняемый файл[cite: 1].
+* `README.md` — документация выше.
+* `requirements.txt` — одна строка `tkinterdnd2` (опциональная зависимость)[cite: 1].
+* `.gitignore` — добавить `__pycache__/`, `*.pyc`, `cleaned_proxies/`[cite: 1].
+
