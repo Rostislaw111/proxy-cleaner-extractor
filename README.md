@@ -38,6 +38,7 @@ cd proxy-cleaner-extractor
 
 # Optional: enable Drag-and-Drop support
 pip install tkinterdnd2
+```
 ---
 
 ## 💻 Usage / Verwendung
