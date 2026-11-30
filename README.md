@@ -39,7 +39,7 @@ cd proxy-cleaner-extractor
 # Optional: enable Drag-and-Drop support
 pip install tkinterdnd2
 
-# (Note for Linux users: make sure python3-tk is installed via your package manager, e.g. sudo apt install python3-tk).
+# (Note for Linux users: make sure python3-tk is installed via your package manager, e.g. `sudo apt install python3-tk`).
 ```
 ---
 
