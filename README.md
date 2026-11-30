@@ -98,9 +98,3 @@ cat dump.txt | python3 proxy_cleaner.py --stdin -o ./out
 
 Distributed under the MIT License. See LICENSE for more information.
 
-Рекомендуемая структура репозитория на GitHub:
-* `proxy_cleaner.py` — основной исполняемый файл[cite: 1].
-* `README.md` — документация выше.
-* `requirements.txt` — одна строка `tkinterdnd2` (опциональная зависимость)[cite: 1].
-* `.gitignore` — добавить `__pycache__/`, `*.pyc`, `cleaned_proxies/`[cite: 1].
-
